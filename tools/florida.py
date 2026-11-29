@@ -141,9 +141,9 @@ def build_florida(x):
             def zl(pl):
                 c_ = city_by_name.get((pl, cn_short))
                 return f'<a href="/florida/{c_["slug"]}/">{esc(pl)}</a>' if c_ else esc(pl)
-            secs += f"<h2>{esc(cn)} ZIP codes I serve</h2><p>" + "; ".join(f"{zl(pl)}: {', '.join(v)}" for pl, v in sorted(cz.items())) + ".</p>"
-        secs += f"<h2>Working with {esc(cn)} businesses remotely</h2><p>{'; '.join(about)}. Calls are booked on Calendly in your own time zone, and a brief sent at the end of your day is worked on overnight.</p>"
-        secs += "<h2>Florida services</h2><p>" + ", ".join(f'<a href="/florida/{s["slug"]}/">{esc(s["kw"])}</a>' for s in svcs) + ".</p>"
+            secs += f"<h2>Which {esc(cn)} ZIP codes do I serve?</h2><p>" + "; ".join(f"{zl(pl)}: {', '.join(v)}" for pl, v in sorted(cz.items())) + ".</p>"
+        secs += f"<h2>How do I work with {esc(cn)} businesses remotely?</h2><p>{'; '.join(about)}. Calls are booked on Calendly in your own time zone, and a brief sent at the end of your day is worked on overnight.</p>"
+        secs += "<h2>Which Florida branding services are available?</h2><p>" + ", ".join(f'<a href="/florida/{s["slug"]}/">{esc(s["kw"])}</a>' for s in svcs) + ".</p>"
         if seat:
             first_faq = [f"Do you work with businesses in {seat} and the rest of {cn}?", f"Yes. All work is remote, so it doesn't matter whether you're in {seat} or a small community anywhere in {cn}."]
         else:
@@ -163,7 +163,7 @@ def build_florida(x):
         body = hero((("USA", "/usa/"), ("Florida", "/florida/"), (cn, None)), f"{cn}, FL · remote brand designer",
                     f"Logo and brand identity design in {cn}, Florida", intro) + f"""
 <section class="band" style="padding-top:0"><div class="inner"><div class="svc">{secs}</div></div></section>
-<section class="band"><div class="inner"><div class="head rv-up"><h2 class="md">Branding packages for {esc(cn)} businesses</h2><p class="lede">Fixed, one-time pricing in US dollars.</p></div>{plans_html()}</div></section>
+<section class="band"><div class="inner"><div class="head rv-up"><h2 class="md">How much does branding cost for a {esc(cn)} business?</h2><p class="lede">Fixed, one-time pricing in US dollars.</p></div>{plans_html()}</div></section>
 <section class="band"><div class="inner"><div class="head rv-up"><h2 class="md">Recent brand identities</h2></div>{cards([works[(h + k) % len(works)] for k in range(3)])}</div></section>
 {portfolio_html(port, h, esc, "More brand identities I've designed")}
 <section class="band"><div class="inner"><div class="head rv-up"><h2 class="md">{esc(cn)} branding FAQs</h2></div>{faq_html(faqs)}</div></section>
@@ -191,11 +191,11 @@ def build_florida(x):
         f'<tr><td>{esc(k)}</td><td><a href="{u}" target="_blank" rel="noopener">{esc(v)}</a></td></tr>' for k, v, u in H["facts"]) + "</tbody></table></div>"
     svc_cards = "".join(f'<li><a href="/florida/{s["slug"]}/">{esc(s["kw"])}</a>: {esc(s["description"])}</li>' for s in svcs)
     body = hero((("USA", "/usa/"), ("Florida", None)), "Florida · remote brand designer", H["h1"], H["intro"]) + f"""
-<section class="band" style="padding-top:0"><div class="inner"><div class="svc"><h2>Branding services for Florida businesses</h2><ul>{svc_cards}</ul>
-<h2>Florida at a glance for new brands</h2>{facts}<p>Planning a name? Search <a href="https://dos.fl.gov/sunbiz/" target="_blank" rel="noopener">Sunbiz</a> first, and register a fictitious name if you'll trade under a name other than your legal or company name.</p>
-<h2>Every Florida county</h2>{metro_html}<p>Looking for your ZIP code? See <a href="/florida/zip-codes/">all {len(zips):,} Florida ZIP codes I serve</a>.</p></div></div></section>
+<section class="band" style="padding-top:0"><div class="inner"><div class="svc"><h2>Who designs logos and brand identities for Florida businesses?</h2><p>Abdullah Shahab is a brand identity designer who creates logos and complete brand identities for businesses across Florida, working remotely. He serves all 67 Florida counties and {len(zips):,} Florida ZIP codes, from Miami, Tampa, Orlando and Jacksonville to small towns, and {len(top)} Florida cities and towns have their own page on this site. Every project starts with a short video call booked in Eastern or Central Time, and the first full brand board, with logo concepts, colours, typography and mockups, arrives within 48 hours of the brief. Prices are fixed and paid once in US dollars: Basic $250, Premium Branding $450 and The Brand Ecosystem $1,050, with vector source files and full copyright included. Abdullah has 7 years of experience and 46+ brand identities behind him, and he designs bilingual English-Spanish identities for Florida&#x27;s Hispanic market.</p><h2>Which branding services do Florida businesses use?</h2><ul>{svc_cards}</ul>
+<h2>What should a new Florida brand know?</h2>{facts}<p>Planning a name? Search <a href="https://dos.fl.gov/sunbiz/" target="_blank" rel="noopener">Sunbiz</a> first, and register a fictitious name if you'll trade under a name other than your legal or company name.</p>
+<h2>Which Florida counties do I serve?</h2>{metro_html}<p>Looking for your ZIP code? See <a href="/florida/zip-codes/">all {len(zips):,} Florida ZIP codes I serve</a>.</p></div></div></section>
 <section class="band"><div class="inner"><div class="head rv-up"><h2 class="md">{len(top)} Florida cities and towns with their own page</h2><p class="lede">Every place with 5,000+ residents. Smaller towns, villages and communities are listed on each county page.</p></div><div class="links-row">{city_links}</div></div></section>
-<section class="band"><div class="inner"><div class="head rv-up"><h2 class="md">Branding packages for Florida businesses</h2></div>{plans_html()}</div></section>
+<section class="band"><div class="inner"><div class="head rv-up"><h2 class="md">How much does branding cost for a Florida business?</h2></div>{plans_html()}</div></section>
 <section class="band"><div class="inner"><div class="head rv-up"><h2 class="md">Recent brand identities</h2></div>{cards(works[:3])}</div></section>
 {portfolio_html(port, 3, esc, "Brand identities I've designed")}
 <section class="band"><div class="inner"><div class="head rv-up"><h2 class="md">Florida branding FAQs</h2></div>{faq_html(H["faqs"])}</div></section>
