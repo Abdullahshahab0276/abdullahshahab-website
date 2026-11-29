@@ -417,35 +417,83 @@ def build_feed(posts):
     (ROOT / "blog" / "feed.xml").write_text(xml, encoding="utf-8")
 
 
+PIN_CUTOFF = dt.date(2026, 12, 1)   # pins before this date are already on Pinterest and stay frozen
+PIN_TOP = ["Metmel", "Alovate", "FileQ", "Marrow", "Flarix", "Voitex", "Ovenox", "Oxtero", "GROWIFY", "nentra"]
+
+
+def _pin_desc_work(pr):
+    cat0 = pr["category"].split(" · ")[0]
+    return (pr["alt"].replace(" — ", ": ") + ". Logo design and brand identity by Shahab, an independent brand designer: "
+            "logo, icon, colour palette, typography and mockups in one brand style guide. "
+            f"{cat0} branding inspiration for startups and small businesses. First brand board in 48 hours.")
+
+
 def build_pin_feed(posts):
     """Pinterest schedule. Writes pins-data.json; functions/pins.xml.js serves only the pins whose
-    date has arrived, so Pinterest picks up a fresh pin every day (portfolio pins + article pins)."""
-    from pins import pin_portfolio
-    items = []
-    for p in posts:
-        for i, (img, title, desc) in enumerate(make_pins(p), 1):
-            items.append({"id": f"{p['slug']}-pin-{i}", "date": (p["date"] + dt.timedelta(days=i - 1)).isoformat(),
-                          "title": title, "description": desc, "image": img,
-                          "link": f"{SITE}/blog/{p['slug']}/?utm_source=pinterest&utm_medium=pin&utm_campaign={p['slug']}"})
-    port = json.loads((ROOT / "content" / "portfolio.json").read_text(encoding="utf-8"))
-    port.sort(key=lambda x: not x.get("featured"))
-    start = dt.date(2026, 11, 7)
+    date has arrived, so Pinterest picks up fresh pins every day.
+
+    Analytics (Oct-Nov 2026): full brand-board pins got 100-1,100 impressions each, text/list pins 1-18.
+    So from PIN_CUTOFF every pin is image-led: two portfolio pins a day (new boards first, then fresh
+    crops of the best performers), article pins on publish day, and one image-led tip every third day.
+    Pins dated before PIN_CUTOFF are kept exactly as published."""
+    from pins import pin_portfolio, pin_board_full, pin_board_stack, pin_image_title
+    old_path = ROOT / "pins-data.json"
+    old = json.loads(old_path.read_text(encoding="utf-8"))["items"] if old_path.exists() else []
+    items = [x for x in old if x["date"] < PIN_CUTOFF.isoformat()]
+    seen = {x["id"] for x in items}
     out_dir = ROOT / "img" / "pins"
     out_dir.mkdir(parents=True, exist_ok=True)
-    day = 0
-    for variant in (1, 2):
-        for pr in port:
-            slug = re.sub(r"[^a-z0-9]+", "-", pr["name"].lower()).strip("-")
-            img = out_dir / f"work-{slug}-{variant}.jpg"
+    port = json.loads((ROOT / "content" / "portfolio.json").read_text(encoding="utf-8"))
+    rank = {n: i for i, n in enumerate(PIN_TOP)}
+    port.sort(key=lambda x: (rank.get(x["name"], 99), not x.get("featured")))
+    slug_of = lambda s: re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+    def add(item):
+        if item["id"] not in seen:
+            seen.add(item["id"])
+            items.append(item)
+
+    # article pins: two per post, image-led for posts from the cutoff on
+    for p in posts:
+        alt = port[sum(map(ord, p["slug"])) % min(12, len(port))]["image"]
+        for i, (img, title, desc) in enumerate(make_pins(p, new_style=p["date"] >= PIN_CUTOFF, alt_image=ROOT / alt), 1):
+            add({"id": f"{p['slug']}-pin-{i}", "date": (p["date"] + dt.timedelta(days=i - 1)).isoformat(),
+                 "title": title[:100], "description": desc[:480], "image": img,
+                 "link": f"{SITE}/blog/{p['slug']}/?utm_source=pinterest&utm_medium=pin&utm_campaign={p['slug']}"})
+
+    # portfolio queue
+    def work(pr, style):
+        slug = slug_of(pr["name"])
+        cat0 = pr["category"].split(" · ")[0]
+        if style == 1:
+            img, title = out_dir / f"work-{slug}-1.jpg", f"{cat0} Logo Design: {pr['name']} Brand Identity"
             if not img.exists():
-                pin_portfolio(ROOT / pr["image"], pr["name"], pr["category"], img, variant)
-            cat = pr["category"].split(" · ")
-            title = f"{pr['name']} brand identity: {cat[0]} logo & branding" if variant == 1 else f"{pr['name']}: {pr['category']} brand identity"
-            desc = pr["alt"].replace(" — ", ": ") + ". Designed by Shahab, human-designed branding with the first brand board in 48 hours."
-            items.append({"id": f"work-{slug}-{variant}", "date": (start + dt.timedelta(days=day)).isoformat(),
-                          "title": title[:100], "description": desc[:480], "image": f"img/pins/{img.name}",
-                          "link": f"{SITE}/?utm_source=pinterest&utm_medium=pin&utm_campaign=work-{slug}#work"})
-            day += 1
+                pin_portfolio(ROOT / pr["image"], pr["name"], pr["category"], img, 1)
+        elif style == 3:
+            img, title = out_dir / f"work-{slug}-3.jpg", f"{pr['name']} Logo Design | {pr['category'].replace(' · ', ' ')} Branding"
+            if not img.exists():
+                pin_board_full(ROOT / pr["image"], pr["name"], pr["category"], img, focus=0.5)
+        else:
+            img, title = out_dir / f"work-{slug}-4.jpg", f"{cat0} Branding Inspiration: {pr['name']} Brand Board"
+            if not img.exists():
+                pin_board_stack(ROOT / pr["image"], pr["name"], pr["category"], img)
+        return {"id": f"work-{slug}-{style}", "title": title[:100], "description": _pin_desc_work(pr)[:480],
+                "image": f"img/pins/{img.name}", "link": f"{SITE}/?utm_source=pinterest&utm_medium=pin&utm_campaign=work-{slug}#work"}
+
+    fresh = [pr for pr in port if f"work-{slug_of(pr['name'])}-1" not in seen]
+    a, b, c = [(pr, 1) for pr in fresh], [(pr, 3) for pr in port], [(pr, 4) for pr in port]
+    queue = []
+    while a or b:
+        if b: queue.append(b.pop(0))
+        if a: queue.append(a.pop(0))
+    queue += c
+    queue = [q for q in queue if f"work-{slug_of(q[0]['name'])}-{q[1]}" not in seen]
+    for n, (pr, style) in enumerate(queue):
+        it = work(pr, style)
+        it["date"] = (PIN_CUTOFF + dt.timedelta(days=n // 2)).isoformat()
+        add(it)
+
+    # tips: one image-led pin every third day, no bullet lists on the image
     tips = json.loads((ROOT / "content" / "tips.json").read_text(encoding="utf-8"))
     groups = {"beauty": ["beauty", "skincare", "cosmetic", "spa", "wellness"], "food": ["food", "café", "cafe", "coffee", "brew", "dessert", "beverage"],
               "tech": ["tech", "fintech", "payments", "ai", "logistics"], "fashion": ["fashion", "luxury", "jewellery", "perfume", "streetwear"],
@@ -453,36 +501,30 @@ def build_pin_feed(posts):
 
     def pick_image(tp, n):
         text = (tp["kicker"] + " " + tp["headline"]).lower()
-        key = next((g for g in ("beauty", "food", "tech", "fashion", "sports") if any(w in text for w in groups[g][:1] + groups[g][1:] if len(w) > 3 or g == w)), None)
-        pool = [x for x in port if key and any(w in x["category"].lower() for w in groups[key])] or [x for x in port if x.get("featured")]
-        return pool[n % len(pool)]["image"]
-    from pins import pin_tip, pin_tip_text
-    # 4 styles per tip, rotated so neighbouring days look different:
-    # 1 cream + work photo, 2 work photo background, 3 plain cream text, 4 plain text on a website gradient
-    day = 0
-    for rnd in range(4):
-        for n, tp in enumerate(tips):
-            variant = (n + rnd) % 4 + 1
-            slug = re.sub(r"[^a-z0-9]+", "-", tp["headline"].lower()).strip("-")[:50]
-            img = out_dir / f"tip-{slug}-{variant}.jpg"
-            if not img.exists():
-                if variant in (1, 2):
-                    pin_tip(tp, img, variant, seed=n, image=ROOT / pick_image(tp, n + variant * 7))
-                else:
-                    pin_tip_text(tp, img, gradient=(variant == 4), seed=n * 3 + rnd)
-            link = tp["link"]
-            url = f"{SITE}/{link}" if not link.startswith("#") else f"{SITE}/"
-            sep = "&" if "?" in url else "?"
-            url += f"{sep}utm_source=pinterest&utm_medium=pin&utm_campaign=tip-{slug}" + (link if link.startswith("#") else "")
-            desc = tp["headline"] + ": " + "; ".join(tp["points"]) + ". " + tp["cta"] + ", from Shahab, a human brand designer."
-            items.append({"id": f"tip-{slug}-{variant}", "date": (start + dt.timedelta(days=day)).isoformat(),
-                          "title": tp["headline"][:100], "description": desc[:480], "image": f"img/pins/{img.name}", "link": url})
-            day += 1
+        key = next((g for g in ("beauty", "food", "tech", "fashion", "sports") if any(w in text for w in groups[g] if len(w) > 3 or g == w)), None)
+        rest = [x for x in port if x["name"] not in PIN_TOP]  # keep tip pins visually apart from the portfolio pins around them
+        pool = [x for x in rest if key and any(w in x["category"].lower() for w in groups[key])] or rest
+        return pool[(n * 7) % len(pool)]["image"]
+    n_tip = 0
+    for n, tp in enumerate(tips):
+        slug = slug_of(tp["headline"])[:50]
+        tid = f"tip-{slug}-img"
+        if tid in seen:
+            continue
+        img = out_dir / f"{tid}.jpg"
+        if not img.exists():
+            pin_image_title(ROOT / pick_image(tp, n), tp["kicker"], tp["headline"], img)
+        link = tp["link"]
+        url = f"{SITE}/{link}" if not link.startswith("#") else f"{SITE}/"
+        sep = "&" if "?" in url else "?"
+        url += f"{sep}utm_source=pinterest&utm_medium=pin&utm_campaign=tip-{slug}" + (link if link.startswith("#") else "")
+        pts = " ".join(p.rstrip(".") + "." for p in tp["points"])
+        desc = f"{tp['headline']} {pts} Branding tips for founders and small businesses from Shahab, brand identity designer. {tp['cta']}."
+        add({"id": tid, "date": (PIN_CUTOFF + dt.timedelta(days=1 + n_tip * 3)).isoformat(),
+             "title": tp["headline"][:100], "description": desc[:480], "image": f"img/pins/{img.name}", "link": url})
+        n_tip += 1
     items.sort(key=lambda x: (x["date"], x["id"]))
-    (ROOT / "pins-data.json").write_text(json.dumps({"site": SITE, "items": items}, ensure_ascii=False), encoding="utf-8")
-    old = ROOT / "pins.xml"
-    if old.exists():
-        old.unlink()
+    old_path.write_text(json.dumps({"site": SITE, "items": items}, ensure_ascii=False), encoding="utf-8")
     return items
 
 

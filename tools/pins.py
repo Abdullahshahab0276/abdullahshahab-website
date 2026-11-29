@@ -148,7 +148,7 @@ def pin_bold(cover_path, kicker, headline, out, seed=0):
     img.save(out, "JPEG", quality=86, optimize=True, progressive=True)
 
 
-def make_pins(post):
+def make_pins(post, new_style=False, alt_image=None):
     """Create the pin images for a post; return [(rel_path, title, description), ...]."""
     out_dir = ROOT / "img" / "pins"
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -161,6 +161,12 @@ def make_pins(post):
     b_desc = pins[1].get("description", post["description"]) if len(pins) > 1 else post["description"]
     a = out_dir / f"{post['slug']}-1.jpg"
     b = out_dir / f"{post['slug']}-2.jpg"
+    if new_style:  # image-led: big work image + short headline (see build_pin_feed)
+        if not a.exists() or post.get("rebuild_pins"):
+            pin_image_title(cover, kicker, a_title, a)
+        if not b.exists() or post.get("rebuild_pins"):
+            pin_image_title(alt_image or cover, kicker, b_title, b)
+        return [(f"img/pins/{a.name}", a_title, a_desc), (f"img/pins/{b.name}", b_title, b_desc)]
     if not a.exists() or post.get("rebuild_pins"):
         pin_photo(cover, kicker, a_title, a)
     if not b.exists() or post.get("rebuild_pins"):
@@ -361,4 +367,62 @@ def pin_tip_text(tip, out, gradient=False, seed=0):
     if not gradient:
         d.line((70, 1380, W - 70, 1380), fill=(228, 228, 222), width=2)
     footer(d, 1406, dark=not gradient)
+    img.save(out, "JPEG", quality=86, optimize=True, progressive=True)
+
+
+# ---------------------------------------------------------------------------
+# Image-led pins (Dec 2026). Pinterest analytics showed full brand-board pins
+# getting 100-1,100 impressions while text-list pins got 1-18, so every new
+# pin is ~80% portfolio image with a short headline and no bullet lists.
+
+def _band(img, kicker, title, dark=False, y0=1170):
+    d = ImageDraw.Draw(img)
+    k = font("DejaVuSansMono.ttf", 26)
+    d.text((70, y0), kicker.upper()[:58], font=k, fill=ACCENT)
+    f, lines, lh = fit_title(d, title, W - 140, 150, start=78, min_size=50)
+    y = y0 + 42
+    for ln in lines[:2]:
+        d.text((70, y), ln, font=f, fill=(255, 255, 255) if dark else INK)
+        y += lh
+    d.line((70, 1380, W - 70, 1380), fill=(60, 60, 70) if dark else (228, 228, 222), width=2)
+    footer(d, 1406, dark=not dark)
+    return d
+
+
+def pin_board_full(board_path, name, category, out, focus=0.5):
+    """One big crop of the board (logo/detail area) filling the pin, name band below."""
+    board = Image.open(board_path).convert("RGB")
+    img = Image.new("RGB", (W, H), BG)
+    bw, bh = board.size
+    cw = int(bw * 0.62)
+    x0 = int((bw - cw) * focus)
+    crop = board.crop((x0, 0, x0 + cw, bh))
+    top = rounded(cover_crop(crop, W - 100, 1080, 0.45), 30)
+    img.paste(top, (50, 50), top)
+    _band(img, "Logo design · " + category, name + " brand identity", y0=1170)
+    img.save(out, "JPEG", quality=86, optimize=True, progressive=True)
+
+
+def pin_board_stack(board_path, name, category, out):
+    """Whole board on top, two close-up details below, on the dark site colour."""
+    board = Image.open(board_path).convert("RGB")
+    img = Image.new("RGB", (W, H), (13, 12, 20))
+    bw, bh = board.size
+    top = rounded(cover_crop(board, W - 100, 600), 26)
+    img.paste(top, (50, 50), top)
+    tw = (W - 100 - 20) // 2
+    for i, box in enumerate(((0.33, 0.30, 0.67, 0.70), (0.66, 0.0, 1.0, 0.42))):
+        part = board.crop((int(bw * box[0]), int(bh * box[1]), int(bw * box[2]), int(bh * box[3])))
+        t = rounded(cover_crop(part, tw, 460), 26)
+        img.paste(t, (50 + i * (tw + 20), 670), t)
+    _band(img, "Brand identity · " + category, name, dark=True, y0=1170)
+    img.save(out, "JPEG", quality=86, optimize=True, progressive=True)
+
+
+def pin_image_title(image_path, kicker, title, out, y_bias=0.5):
+    """Article or tip pin: big work image, short headline, no lists."""
+    img = Image.new("RGB", (W, H), BG)
+    top = rounded(cover_crop(Image.open(image_path), W - 100, 1080, y_bias), 30)
+    img.paste(top, (50, 50), top)
+    _band(img, kicker, title, y0=1170)
     img.save(out, "JPEG", quality=86, optimize=True, progressive=True)

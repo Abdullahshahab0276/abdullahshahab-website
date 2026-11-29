@@ -1,5 +1,26 @@
 [
  {
+  "name": "Flarix",
+  "category": "Tech · Business Automation",
+  "image": "img/a091.jpg",
+  "alt": "Flarix brand board — bold orange and black business-automation identity with star mark, app icon, hoodie, enamel pin and packaging",
+  "featured": true
+ },
+ {
+  "name": "Ovenox",
+  "category": "Health · Wellness",
+  "image": "img/a092.jpg",
+  "alt": "Ovenox brand board — green and yellow health and wellness identity with star mark, app icon, delivery truck, envelope and outdoor posters",
+  "featured": true
+ },
+ {
+  "name": "Voitex",
+  "category": "Tech · Web3 & App Studio",
+  "image": "img/a093.jpg",
+  "alt": "Voitex brand board — purple and black tech studio identity with X mark, shipping container, app icon, poster and car wrap",
+  "featured": true
+ },
+ {
   "name": "Alovate",
   "category": "Tech · Creative Direction",
   "image": "img/a042.jpg",
