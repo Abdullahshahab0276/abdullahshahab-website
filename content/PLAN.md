@@ -33,7 +33,7 @@ the related questions people ask (check Google "People also ask" and autocomplet
 - [x] Rebranding: when to rebrand and how to do it without losing customers (kw "rebranding", 12,100, KD 34; "logo redesign" 880) → rebranding-guide
 - [x] FL: Florida cottage food law: start a home bakery and brand it legally (kw "florida cottage food law", 4,400, KD 0; "bakery logo" 3,600, KD 0) → florida-cottage-food-law
 - [x] Construction company logo: designs that win bids and look good on trucks (kw "construction logo", 4,400, KD 0) → construction-logo
-- [ ] Gym and fitness logo design: a complete guide (kw "gym logo", 4,400, KD 0; "fitness logo" 1,300)
+- [x] Gym and fitness logo design: a complete guide (kw "gym logo", 4,400, KD 0; "fitness logo" 1,300) → gym-logo
 - [ ] FL: How to start a cleaning business in Florida (licences, insurance, name, branding) (kw "how to start a cleaning business in florida", 210, KD 0; "cleaning company names" 2,900, KD 0; "cleaning business logo" 2,900)
 - [ ] Business card size and design: the complete guide (US vs UK sizes) (kw "business card size", 27,100, KD 5; "business card design" 12,100)
 - [ ] Brand guidelines: what to include (with a free template outline) (kw "brand guidelines", 8,100, KD 34; "brand guidelines template" 2,400, KD 15)
@@ -89,6 +89,7 @@ autocomplete, People also ask, competitor blogs), prefer low-difficulty buyer to
 - 2026-11-26: rebranding-guide
 - 2026-11-27: florida-cottage-food-law
 - 2026-11-28: construction-logo
+- 2026-11-29: gym-logo
 
 ## Site structure (link every new article to its hub)
 - Service pages: /logo-design/ /brand-identity-design/ /startup-branding/ /brand-guidelines/
