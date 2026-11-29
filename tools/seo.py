@@ -120,7 +120,9 @@ def lastmod(url, html):
     global _lm
     if _lm is None:
         _lm = json.loads(_LM_FILE.read_text()) if _LM_FILE.exists() else {}
-    body = re.sub(r"©\s*\d{4}", "", html)
+    m = re.search(r"<main[\s\S]*?</main>", html)  # only the page's own content counts, not nav/footer/head
+    body = re.sub(r"<(script|style)[\s\S]*?</\1>", "", m.group(0) if m else html)
+    body = re.sub(r"©\s*\d{4}", "", body)
     h = hashlib.sha1(body.encode("utf-8")).hexdigest()[:16]
     rec = _lm.get(url)
     if not rec or rec["hash"] != h:

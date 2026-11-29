@@ -453,7 +453,7 @@ def build_pages(ROOT, SITE, CAL, head, nav, footer, sprite, JS, write_page, post
         zip_frag = f", covering {len(zs_ans)} ZIP codes in and around the city" if len(zs_ans) > 1 else ""
         q_ans = [f"Who designs logos and brand identities for {name} businesses?", f"Who is a good logo designer for a {name}, {st} business?", f"Where can a {name} business get a professional logo and brand identity?"][h % 3]
         secs = (f"<h2>{esc(q_ans)}</h2><p>Abdullah Shahab is a brand identity designer who creates logos and complete brand identities for {esc(name)}, {st} businesses, working remotely. "
-                + (f"{esc(name)} is a city of about {c['pop']:,} people in {esc(county_txt)}, {esc(sn)}{zip_frag}. " if c.get("pop") else "")
+                + (f"{esc(name)} has about {c['pop']:,} residents and sits in {esc(county_txt)}, {esc(sn)}{zip_frag}. " if c.get("pop") else "")
                 + [f"Every project starts with a short video call booked in {esc(c['tz'])} Time, and the first full brand board, with logo concepts, colours, typography and mockups, arrives within 48 hours of the brief. ",
                    f"A {esc(name)} client books a 30-minute call in {esc(c['tz'])} Time, sends a short brief, and receives a complete first brand board (logo, palette, type and mockups) in 48 hours. ",
                    f"Projects for {esc(name)} clients begin with one call scheduled in {esc(c['tz'])} Time; two days later the client reviews a full brand board with logo directions, colours, fonts and real-world mockups. "][h % 3]

@@ -198,13 +198,22 @@ if('IntersectionObserver' in window){var o=new IntersectionObserver(function(es)
 </script>"""
 
 
+def full_title(t):
+    """Use the full personal name in titles when it still fits, so search and AI tools see one consistent name."""
+    if t.endswith(" | Shahab"):
+        c = t[: -len(" | Shahab")] + " | Abdullah Shahab"
+        if len(c) <= 62:
+            return c
+    return t
+
+
 def head(root, title, desc, url, image, extra="", og_type=None):
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(title)}</title>
+<title>{esc(full_title(title))}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{url}">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -216,7 +225,7 @@ def head(root, title, desc, url, image, extra="", og_type=None):
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}/{image}">
-<meta property="og:site_name" content="Shahab">
+<meta property="og:site_name" content="Abdullah Shahab">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{SITE}/{image}">
@@ -246,6 +255,8 @@ def write_page(rel, html_text, url, index=True):
     """Run the technical-SEO pass, write the file, and remember it for the sitemap."""
     page_path = "/" + rel.replace("index.html", "") if rel.endswith("index.html") else "/" + rel
     html_text = seo.finalize(html_text, page_path)
+    # grammar: "a Anaheim" -> "an Anaheim" (vowel-initial place names; U-names like Utah keep "a")
+    html_text = re.sub(r"\b([Aa]) (?=[AEIO][a-z])", lambda m: m.group(1) + "n ", html_text)
     out = ROOT / rel
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html_text, encoding="utf-8")
@@ -254,7 +265,7 @@ def write_page(rel, html_text, url, index=True):
 
 
 PERSON = {"@type": "Person", "@id": PERSON_ID, "name": AUTHOR, "url": SITE + "/about/"}
-PUBLISHER = {"@type": "ProfessionalService", "@id": ORG_ID, "name": "Shahab — Branding & Design", "url": SITE + "/",
+PUBLISHER = {"@type": "ProfessionalService", "@id": ORG_ID, "name": "Abdullah Shahab — Branding & Design", "alternateName": "Shahab", "url": SITE + "/",
              "logo": SITE + "/favicon-512.png"}
 
 POST_SERVICE = {  # which money page each post category supports (topic cluster hub)
@@ -399,7 +410,7 @@ def build_feed(posts):
         f"""<item><title>{esc(p['title'])}</title><link>{SITE}/blog/{p['slug']}/</link><guid>{SITE}/blog/{p['slug']}/</guid><pubDate>{dt.datetime.combine(p['date'], dt.time(9)).strftime('%a, %d %b %Y %H:%M:%S +0000')}</pubDate><description>{esc(p['description'])}</description></item>"""
         for p in posts)
     xml = f"""<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0"><channel><title>Shahab blog</title><link>{SITE}/blog/</link><description>Branding, explained. Guides on logos, identity and launch.</description><language>en</language>{items}</channel></rss>
+<rss version="2.0"><channel><title>Abdullah Shahab blog</title><link>{SITE}/blog/</link><description>Branding, explained. Guides on logos, identity and launch.</description><language>en</language>{items}</channel></rss>
 """
     (ROOT / "blog" / "feed.xml").write_text(xml, encoding="utf-8")
 

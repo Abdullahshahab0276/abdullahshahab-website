@@ -14,6 +14,8 @@ pins:
     description: "A Florida LLC or fictitious name (DBA) does not give you rights to your business name. Learn what Sunbiz registration covers, when a state or federal trademark makes sense, and the branding checklist to finish before launch."
 ---
 
+*I'm a brand designer, not a lawyer or accountant. Fees and steps below come from Sunbiz, the IRS and the Florida Department of Revenue as of November 2026; check the linked official pages, and talk to a professional for legal or tax decisions.*
+
 Most guides on how to start a business in Florida stop at the paperwork. That's the easy part. The harder part is choosing a name and a brand you can keep, because a Florida LLC or DBA doesn't give you any rights to your business name.
 
 **Short answer:** to start a business in Florida, pick a name and check it on Sunbiz, form an LLC ($125) or register a fictitious name ($50) if you trade under a different name, get an EIN, register for sales tax if you sell taxable goods, and get a local business tax receipt from your county and city. Then lock down your brand: a trademark search, a logo you own, and the basic files you'll need on day one.
