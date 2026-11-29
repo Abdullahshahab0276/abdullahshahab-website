@@ -436,6 +436,7 @@ def build_pages(ROOT, SITE, CAL, head, nav, footer, sprite, JS, write_page, post
         "From a new LLC registered on Sunbiz to a {city} business that has outgrown a DIY logo, I design brand identities that work on storefronts, vehicles, Instagram and Google Maps. Remote, fixed prices, first board in 48 hours.",
         "{city} founders get the same senior designer and the same fixed prices as my clients in Miami or New York: a short call, a first brand board in 48 hours, and an identity you own outright.",
     ]
+    KEEP_LOC = {l.strip() for l in (ROOT / "content" / "location_keep.txt").read_text().splitlines() if l.strip() and not l.startswith("#")}
     for c in us_cities:
         name, st, sn = c["name"], c["state"], c["state_name"]
         custom = us_custom.get(name) if st in ("NY", "CA", "FL", "TX", "IL") else None
@@ -537,7 +538,8 @@ def build_pages(ROOT, SITE, CAL, head, nav, footer, sprite, JS, write_page, post
              "availableChannel": {"@type": "ServiceChannel", "serviceUrl": url, "name": "Remote (video call, email, WhatsApp)"}, "offers": offers},
             faq_ld(faqs),
             bc_ld(("USA", f"{SITE}/usa/"), (sn, f"{SITE}/{c['state_slug']}/"), (name, url))]}
-        write_page(f"{path}index.html", page(title, desc, url, "img/a018.jpg", ld, body), url)
+        keep_ = c["pop"] >= (50000 if st == "FL" else 500000) or path.rstrip("/") in KEEP_LOC
+        write_page(f"{path}index.html", page(title, desc, url, "img/a018.jpg", ld, body), url, index=keep_)
 
     from florida import build_florida
     build_florida(dict(ROOT=ROOT, SITE=SITE, CAL=CAL, esc=esc, page=page, crumbs=crumbs, bc_ld=bc_ld, faq_ld=faq_ld, faq_html=faq_html,

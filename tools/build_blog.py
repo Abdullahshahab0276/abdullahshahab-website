@@ -255,6 +255,8 @@ def write_page(rel, html_text, url, index=True):
     """Run the technical-SEO pass, write the file, and remember it for the sitemap."""
     page_path = "/" + rel.replace("index.html", "") if rel.endswith("index.html") else "/" + rel
     html_text = seo.finalize(html_text, page_path)
+    if not index:  # hidden from Google but links still followed; page stays live for visitors
+        html_text = html_text.replace('<meta name="robots" content="index, follow, max-image-preview:large">', '<meta name="robots" content="noindex, follow">')
     # grammar: "a Anaheim" -> "an Anaheim" (vowel-initial place names; U-names like Utah keep "a")
     html_text = re.sub(r"\b([Aa]) (?=[AEIO][a-z])", lambda m: m.group(1) + "n ", html_text)
     out = ROOT / rel
