@@ -214,3 +214,26 @@
   faqs:
     - ["How do your prices compare with London agencies?", "UK benchmarks put a full agency brand identity at £5,000 to £20,000. My packages are $250, $450 and $1,050, paid once, because there's no agency overhead."]
     - ["Do you use UK spelling?", "Yes, on request: guidelines and any copy in your brand assets can use UK spelling."]
+
+- slug: punta-gorda
+  parent: usa
+  name: Punta Gorda
+  state: Florida
+  intro: >-
+    Punta Gorda is a small harbour city where a business is judged as much by its sign, its boat
+    wrap and its Google listing as by its website. I design logos and brand identities for Punta Gorda
+    and Charlotte County businesses that need to look established and trustworthy, remotely, at fixed
+    prices, with your first brand board in 48 hours.
+  needs:
+    - "A logo that still reads on a boat hull, a truck door or a sun-faded storefront sign"
+    - "Clear, trustworthy branding for healthcare practices, contractors and home-service companies"
+    - "A warm, welcoming identity for waterfront restaurants, cafés and shops that serve locals and seasonal visitors"
+    - "A refresh for businesses whose look hasn't changed since they opened"
+  local:
+    - "Punta Gorda is the county seat of Charlotte County and the only incorporated city in the county, with about 20,000 residents (<a href=\"https://en.wikipedia.org/wiki/Punta_Gorda,_Florida\" rel=\"noopener\" target=\"_blank\">Wikipedia</a>, <a href=\"https://puntagordachamber.com/area-quick-facts/\" rel=\"noopener\" target=\"_blank\">Punta Gorda Chamber, US Census figures</a>). It sits where the Peace River meets Charlotte Harbor, which is why so many local brands lean on water, boats and fishing."
+    - "Downtown was largely rebuilt after Hurricane Charley hit on 13 August 2004 (<a href=\"https://news.wgcu.org/post/hurricane-charleys-twisted-steel-forged-team-punta-gorda\" rel=\"noopener\" target=\"_blank\">WGCU</a>). Today the 2.4-mile Harborwalk links the downtown parks to Fishermen's Village, the waterfront shopping and dining complex (<a href=\"https://en.wikipedia.org/wiki/Harborwalk\" rel=\"noopener\" target=\"_blank\">Harborwalk</a>). For a new business here, that means competing for attention with a polished, newer streetscape."
+    - "The largest employers in the city are health care, retail and professional services (<a href=\"https://datausa.io/profile/geo/punta-gorda-fl\" rel=\"noopener\" target=\"_blank\">Data USA, 2024</a>), so many of the brands I design for the area need to feel calm and credible rather than loud: clinics, advisers, contractors and the shops that serve residents year-round."
+  industries: [beauty-wellness, food-drink, real-estate, cleaning-home-services]
+  faqs:
+    - ["Do you design logos for boats, vehicle wraps and outdoor signs?", "Yes. Every package includes mockups, and I check the logo at small and large sizes and in one colour, so it still works on a hull, a truck door or a sign in strong sun. The final print files come in vector format for your sign or wrap shop."]
+    - ["Do you work with Port Charlotte and the rest of Charlotte County too?", "Yes. I work with businesses across Charlotte County, including Port Charlotte and Englewood, on the same fixed packages. All work is remote."]

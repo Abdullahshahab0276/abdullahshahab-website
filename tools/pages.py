@@ -469,6 +469,8 @@ def build_pages(ROOT, SITE, CAL, head, nav, footer, sprite, JS, write_page, post
                    f"Because each mark is drawn by a person instead of an AI tool, {esc(name)} owners get artwork that is original to them and safe to build a brand on.</p>"][(h // 27) % 3])
         if custom:
             secs += f"<h2>What do {esc(name)} businesses ask me for?</h2><ul>" + "".join(f"<li>{esc(n)}</li>" for n in custom["needs"]) + "</ul>"
+            if custom.get("local"):  # sourced local context (links are pre-written HTML in locations.yaml)
+                secs += f"<h2>What should a {esc(name)} brand know about the local market?</h2>" + "".join(f"<p>{x}</p>" for x in custom["local"])
         secs += f"<h2>What kinds of {esc(name)} businesses do I design for?</h2><p>Brand identities for " + ", ".join(f'<a href="/branding/{s_}/">{esc(t)}</a>' for s_, t in IND_LINKS) + f". Plus service businesses, real estate, home services and professional firms across {esc(county_txt)}. Need only a mark? See <a href=\"/logo-design/\">logo design</a>; launching something new? See <a href=\"/startup-branding/\">startup branding</a>.</p>"
         nb = c.get("nb") or []
         near_links = [f'<a href="{page_of[(st, n)]}">{esc(n)}</a>' if (st, n) in page_of else esc(n) for n in c["near"]]

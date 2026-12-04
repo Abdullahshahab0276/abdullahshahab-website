@@ -38,6 +38,19 @@
     - h2: What does a professional logo cost?
       p:
         - "Logo design prices range from free AI tools to agency projects of $10,000 or more. My packages are fixed and paid once: <b>$250</b> (Basic), <b>$450</b> (Premium Branding) and <b>$1,050</b> (The Brand Ecosystem). Compare every inclusion on the <a href=\"/pricing/\">branding packages page</a>, or read the full market breakdown in <a href=\"/blog/how-much-does-a-logo-cost/\">how much does a logo cost in 2026</a>."
+    - h2: Which type of logo fits your business?
+      p:
+        - "Most businesses need one of seven logo types: a wordmark, a lettermark, a symbol, an abstract mark, a mascot, an emblem or a combination mark. The right one depends on how long your name is, where the logo will appear most and how well known you already are. A long name often works better as a lettermark or a combination mark; a brand that lives on app icons and social avatars needs a symbol that reads at small sizes. I recommend a type in the first call and explain why, and you can compare them in <a href=\"/blog/types-of-logos/\">types of logos: 7 styles and when to use each</a>."
+    - h2: What does a finished logo system look like?
+      p:
+        - "Real projects from the portfolio show what you get beyond a single file:"
+      ul:
+        - "<b><a href=\"/work/voitex/\">Voitex</a> (tech studio):</b> the whole visual system grows from one distinctive letter, with a two-colour palette, tested first on the hardest surfaces such as containers, vehicle wraps and a watch face."
+        - "<b><a href=\"/work/ovenox/\">Ovenox</a> (health platform):</b> a published construction grid, one accent colour used only for highlights, and brand values turned into short campaign labels."
+        - "<b><a href=\"/work/pingup/\">Pingup</a> (messaging app):</b> the P doubles as a speech bubble so the icon explains the product, with cropped bubbles reused as a graphic device."
+    - h2: Should you use Fiverr, an agency or a dedicated designer?
+      p:
+        - "Marketplaces are the cheapest route, and agencies bring strategy teams with prices to match. Working with one dedicated designer sits in between: one person researches, designs and answers your questions from brief to final files, at a fixed price. I compare the options honestly, including when an AI tool or a marketplace is the better choice, in <a href=\"/blog/fiverr-vs-freelancer-vs-agency/\">Fiverr vs freelancer vs agency</a>, <a href=\"/blog/looka-vs-hiring-a-designer/\">Looka vs hiring a designer</a> and <a href=\"/blog/99designs-alternatives/\">99designs alternatives</a>."
     - h2: Logo design for your industry
       p:
         - "I design logos for <a href=\"/branding/tech-fintech/\">tech and fintech startups</a>, <a href=\"/branding/beauty-wellness/\">skincare and beauty brands</a>, <a href=\"/branding/food-drink/\">cafés and restaurants</a>, <a href=\"/branding/fashion-luxury/\">fashion and luxury labels</a> and <a href=\"/branding/sports/\">sports clubs</a>. Need more than a logo? See <a href=\"/brand-identity-design/\">brand identity design</a>."
@@ -48,6 +61,8 @@
     - ["What file formats do I receive?", "Vector source files plus transparent PNG and print-ready PDF files, so the logo works on the web, in print and on social media."]
     - ["Do you use AI to design logos?", "No. Every concept is researched, drawn and refined by me. That is also what makes the copyright yours."]
     - ["Can you register my logo as a trademark?", "I don't file trademarks, but I supply clean, original source files that you can take to a trademark attorney or filing service."]
+    - ["What do you need from me to start?", "Your business name, what you sell and who to, two or three brands whose look you like, and anything you already have (an old logo, colours, a website). We cover it in a short call booked on Calendly in your own time zone, or by a written brief."]
+    - ["Can I see what past clients say?", "Yes. The homepage has video reviews from clients, and each case study shows the full logo system: Voitex, Ovenox, Mavion and Pingup."]
   related_posts: [how-much-does-a-logo-cost, logo-file-formats, can-you-copyright-an-ai-generated-logo]
   related_cases: [ovenox, voitex, pingup]
 
