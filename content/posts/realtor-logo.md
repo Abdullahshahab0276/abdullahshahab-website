@@ -1,8 +1,8 @@
 ---
 title: "Realtor Logo: What Works for Agents, Teams and Brokerages"
-seo_title: "Realtor Logo: What Works for Agents and Teams | Shahab"
+seo_title: "Realtor Logo & Branding: Rules and ® Symbol | Shahab"
 slug: realtor-logo
-description: "How to design a realtor logo that wins listings: styles for agents, teams and brokerages, NAR's REALTOR® logo rules, team name rules and what it costs."
+description: "Realtor logo ideas for agents, teams and brokerages, NAR's REALTOR® logo rules, how to type the ® symbol (copy and paste) and what a realtor logo costs."
 date: 2026-11-25
 category: Industry Guides
 cover: img/a047.jpg
@@ -66,9 +66,38 @@ Most logo guides skip this. The REALTOR® marks belong to the National Associati
 - **The block R logo goes next to your firm logo, never inside it.** NAR's [membership marks manual](https://www.nar.realtor/membership-marks-manual/use-of-the-marks-with-a-members-firm-name) says the marks are used "adjacent to, but not as a part of" a member's firm name. Its [design rules](https://www.nar.realtor/publications/membership-marks-manual/part-three) also say never to combine the R logo with another symbol, frame it, redraw it, tilt it, or use it as the first letter of words like "Realty".
 - **REALTOR can't be part of your business name.** NAR's [firm name guidance](https://www.nar.realtor/logos-and-trademark-rules/trademark/logo-use-with-firm-name) gives the example: "Blackacre REALTORS®, Inc." is improper, while "Blackacre, Inc., REALTORS®" is fine. The term must be separated from the firm name by punctuation.
 - **Your logo can't compete with it.** The R logo may sit beside a firm logo as long as that logo doesn't detract from or compete with it.
-- **Color and spacing.** NAR [recommends REALTOR® Blue (PMS 293)](https://d7.nar.realtor/logos-and-trademark-rules/the-realtor-logo) or one sharply contrasting color, and asks for clear space around the R equal to half the width of the block R.
+- **Color and spacing.** NAR [recommends REALTOR® Blue (PMS 293)](https://www.nar.realtor/logos-and-trademark-rules) or one sharply contrasting color, and asks for clear space around the R equal to half the width of the block R.
 
 So design your own logo to stand on its own, and place the R logo beside it, at a distance, on cards, signs and ads.
+
+## How do you type the REALTOR® symbol? (copy and paste)
+
+The "R in a circle" is the registered trademark sign, ®. Copy it from here: **REALTOR®** · **REALTORS®** · **®**
+
+| Device | How to type ® |
+| --- | --- |
+| Mac | Option + R |
+| Windows | Hold Alt and type 0174 on the number pad |
+| Microsoft Word or Google Docs | Type (r) and it usually turns into ® |
+| iPhone and Android | Hold the R key or open the symbols keyboard, depending on the keyboard you use |
+| Website or email HTML | `&reg;` |
+
+NAR's [membership marks manual](https://www.nar.realtor/membership-marks-manual) asks that the term be set apart from ordinary words by capital letters, and NAR itself writes it as REALTOR®. On a yard sign or business card, put REALTOR® after your name, for example "Jane Smith, REALTOR®", not inside your logo mark.
+
+The ® sign by itself is not the REALTOR® logo. The logo is NAR's block R artwork, which members download from [NAR's logo page](https://www.nar.realtor/logos-and-trademark-rules) instead of recreating it.
+
+## What does realtor branding include beyond the logo?
+
+A logo is one piece. Agents who win listings on looks usually have a small, consistent system:
+
+- **Headshot and photo style:** the same background, light and framing on every profile.
+- **Two or three brand colors** that work on a yard sign from across the street, not only on a screen.
+- **Sign and rider layouts** with your name, phone number and brokerage lockup already placed.
+- **Listing templates:** "Just Listed", "Under Contract", "Sold" and open house posts in one style.
+- **Listing presentation and flyers** that match your social posts, so sellers see one brand from first call to closing.
+- **Email signature and website header** using the same lockup.
+
+My Premium Branding package covers the logo, colors, fonts, guidelines and a social media kit. The Brand Ecosystem adds marketing pieces such as flyers and social and ad templates. See [real estate branding](/branding/real-estate/) for examples.
 
 ## What are the rules for team logos? (Florida example)
 
@@ -115,6 +144,12 @@ Your first brand board arrives within 48 hours, and source files and copyright a
 
 ## FAQ
 
+### How do I type the REALTOR® symbol on my keyboard?
+On a Mac press Option + R. On Windows hold Alt and type 0174 on the number pad. In Word or Google Docs, typing (r) usually becomes ®. Or copy it from here: REALTOR®.
+
+### Can I use the REALTOR® logo if I'm not an NAR member?
+No. Only NAR members may use the REALTOR® marks, which include the terms REALTOR® and REALTORS® and the block R logo.
+
 ### Can I put a house or roof icon in my realtor logo?
 You can, but it's the most common real estate symbol there is. If you use one, make it simple and give it a twist that's yours, like Havora's house mark that doubles as a frame for photos.
 
@@ -124,4 +159,4 @@ Only NAR members can use REALTOR®, and NAR says it must not be part of your bus
 ### Should my team logo match my brokerage's brand?
 It doesn't have to match, but it has to sit next to it. Many brokerages have their own brand rules for agent and team logos, so ask for them before you start. In Florida, the team name can't be larger than the brokerage name.
 
-**Sources:** [NAR, Use of the marks with a member's firm name](https://www.nar.realtor/membership-marks-manual/use-of-the-marks-with-a-members-firm-name) · [NAR, Trademark and logo use with firm name](https://www.nar.realtor/logos-and-trademark-rules/trademark/logo-use-with-firm-name) · [NAR, Membership marks manual part three](https://www.nar.realtor/publications/membership-marks-manual/part-three) · [NAR, The REALTOR® logo](https://d7.nar.realtor/logos-and-trademark-rules/the-realtor-logo) · [Florida Rule 61J2-10.026, Team or group advertising](https://state-rules.com/florida/fac/61J2-10.026) · [Florida Realtors, Advertising rules](https://www.floridarealtors.org/law-ethics/library/realtor-advertising-rules-florida) · [Placester, Real estate logos](https://placester.com/real-estate-marketing-academy/real-estate-logos) · [Follow Up Boss, Real estate logos](https://www.followupboss.com/blog/real-estate-logos) · [The Close, Best real estate logos](https://theclose.com/best-real-estate-logos/)
+**Sources:** [NAR, Use of the marks with a member's firm name](https://www.nar.realtor/membership-marks-manual/use-of-the-marks-with-a-members-firm-name) · [NAR, Trademark and logo use with firm name](https://www.nar.realtor/logos-and-trademark-rules/trademark/logo-use-with-firm-name) · [NAR, Membership marks manual part three](https://www.nar.realtor/publications/membership-marks-manual/part-three) · [NAR, Logos and trademark rules](https://www.nar.realtor/logos-and-trademark-rules) · [NAR, Membership marks manual](https://www.nar.realtor/membership-marks-manual) · [Florida Rule 61J2-10.026, Team or group advertising](https://state-rules.com/florida/fac/61J2-10.026) · [Florida Realtors, Advertising rules](https://www.floridarealtors.org/law-ethics/library/realtor-advertising-rules-florida) · [Placester, Real estate logos](https://placester.com/real-estate-marketing-academy/real-estate-logos) · [Follow Up Boss, Real estate logos](https://www.followupboss.com/blog/real-estate-logos) · [The Close, Best real estate logos](https://theclose.com/best-real-estate-logos/)
