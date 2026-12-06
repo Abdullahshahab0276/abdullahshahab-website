@@ -1,3 +1,11 @@
+/michigan/ann-arbor/
+/oregon/eugene/
+/about/
+/florida/punta-gorda/
+/logo-design/
+/blog/realtor-logo/
+/blog/brand-identity-cost/
+/startup-branding/
 # Google Search Console 'Request indexing' queue, in priority order.
 # Day N (N=0 on 2026-11-22) handles lines 10N+1 .. 10N+10 (counting URL lines only).
 https://www.abdullahshahab.com/logo-design/
