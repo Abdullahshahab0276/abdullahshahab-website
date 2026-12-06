@@ -1,17 +1,7 @@
-/michigan/ann-arbor/
-/oregon/eugene/
-/about/
-/florida/punta-gorda/
-/logo-design/
-/blog/realtor-logo/
-/blog/brand-identity-cost/
-/startup-branding/
 # Google Search Console 'Request indexing' queue, in priority order.
 # Day N (N=0 on 2026-11-22) handles lines 10N+1 .. 10N+10 (counting URL lines only).
-https://www.abdullahshahab.com/logo-design/
 https://www.abdullahshahab.com/brand-identity-design/
 https://www.abdullahshahab.com/pricing/
-https://www.abdullahshahab.com/startup-branding/
 https://www.abdullahshahab.com/brand-guidelines/
 https://www.abdullahshahab.com/rebranding/
 https://www.abdullahshahab.com/packaging-design/
@@ -48,7 +38,6 @@ https://www.abdullahshahab.com/florida/cape-coral/
 https://www.abdullahshahab.com/florida/pembroke-pines/
 https://www.abdullahshahab.com/florida/port-saint-lucie/
 https://www.abdullahshahab.com/florida/hollywood/
-https://www.abdullahshahab.com/blog/realtor-logo/
 https://www.abdullahshahab.com/florida/gainesville/
 https://www.abdullahshahab.com/florida/miramar/
 https://www.abdullahshahab.com/florida/coral-springs/
@@ -161,6 +150,14 @@ https://www.abdullahshahab.com/florida/flagler-county/
 https://www.abdullahshahab.com/blog/florida-trademark/
 https://www.abdullahshahab.com/florida/martin-county/
 https://www.abdullahshahab.com/florida/palm-city/
+https://www.abdullahshahab.com/michigan/ann-arbor/
+https://www.abdullahshahab.com/oregon/eugene/
+https://www.abdullahshahab.com/about/
+https://www.abdullahshahab.com/florida/punta-gorda/
+https://www.abdullahshahab.com/logo-design/
+https://www.abdullahshahab.com/blog/realtor-logo/
+https://www.abdullahshahab.com/blog/brand-identity-cost/
+https://www.abdullahshahab.com/startup-branding/
 https://www.abdullahshahab.com/florida/vero-beach-south/
 https://www.abdullahshahab.com/florida/monroe-county/
 https://www.abdullahshahab.com/florida/sumter-county/
@@ -175,7 +172,6 @@ https://www.abdullahshahab.com/florida/levy-county/
 https://www.abdullahshahab.com/florida/putnam-county/
 https://www.abdullahshahab.com/florida/punta-gorda-isles/
 https://www.abdullahshahab.com/florida/columbia-county/
-https://www.abdullahshahab.com/florida/punta-gorda/
 https://www.abdullahshahab.com/florida/hardee-county/
 https://www.abdullahshahab.com/florida/marco-island/
 https://www.abdullahshahab.com/florida/okeechobee-county/
@@ -202,7 +198,6 @@ https://www.abdullahshahab.com/florida/dixie-county/
 https://www.abdullahshahab.com/florida/liberty-county/
 https://www.abdullahshahab.com/florida/lafayette-county/
 https://www.abdullahshahab.com/florida/lakeland-highlands/
-https://www.abdullahshahab.com/about/
 https://www.abdullahshahab.com/uk/
 https://www.abdullahshahab.com/uk/london/
 https://www.abdullahshahab.com/branding/beauty-wellness/
@@ -214,7 +209,6 @@ https://www.abdullahshahab.com/blog/
 https://www.abdullahshahab.com/blog/99designs-alternatives/
 https://www.abdullahshahab.com/blog/ai-logo-generator-vs-human-designer/
 https://www.abdullahshahab.com/blog/brand-identity-checklist/
-https://www.abdullahshahab.com/blog/brand-identity-cost/
 https://www.abdullahshahab.com/blog/can-you-copyright-an-ai-generated-logo/
 https://www.abdullahshahab.com/blog/how-much-does-a-logo-cost/
 https://www.abdullahshahab.com/blog/logo-file-formats/
