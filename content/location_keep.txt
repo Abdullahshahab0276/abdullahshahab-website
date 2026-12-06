@@ -43,3 +43,5 @@ georgia/atlanta
 south-carolina/columbia
 rhode-island/providence
 washington/tacoma
+michigan/ann-arbor
+oregon/eugene

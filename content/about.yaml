@@ -1,7 +1,7 @@
 # About page: /about/  (main E-E-A-T page and the url of the Person entity in schema)
 # Only facts Abdullah has stated. Update here, then run tools/build_blog.py.
 title: "About Abdullah Shahab, Brand Identity Designer | Shahab"
-description: "Abdullah Shahab is a brand identity designer with 7 years of experience and 46+ identities, designing human-made logos and brands for founders worldwide."
+description: "Brand identity designer with 7 years' experience and 46+ brands. Human-made logos, first brand board in 48 hours, fixed prices from $250. Book a call."
 h1: "Hi, I'm Abdullah Shahab. I design brands by hand."
 intro: >-
   I'm a brand identity and logo designer. For 7 years I have designed logos and complete brand
