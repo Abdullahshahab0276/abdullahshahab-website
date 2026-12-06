@@ -198,6 +198,9 @@ if('IntersectionObserver' in window){var o=new IntersectionObserver(function(es)
 </script>"""
 
 
+SEO_OVERRIDES = yaml.safe_load((ROOT / "content" / "seo_overrides.yaml").read_text(encoding="utf-8")) if (ROOT / "content" / "seo_overrides.yaml").exists() else {}
+
+
 def full_title(t):
     """Use the full personal name in titles when it still fits, so search and AI tools see one consistent name."""
     if t.endswith(" | Shahab"):
@@ -255,6 +258,15 @@ def write_page(rel, html_text, url, index=True):
     """Run the technical-SEO pass, write the file, and remember it for the sitemap."""
     page_path = "/" + rel.replace("index.html", "") if rel.endswith("index.html") else "/" + rel
     html_text = seo.finalize(html_text, page_path)
+    ov = SEO_OVERRIDES.get("/" + page_path.strip("/") + "/" if page_path.strip("/") else "/")
+    if ov:  # reviewed title/H1 changes (content/seo_overrides.yaml)
+        m = re.search(r"<title>(.*?)</title>", html_text)
+        if m and ov.get("title"):
+            old = m.group(1); new = esc(ov["title"])
+            html_text = html_text.replace(f"<title>{old}</title>", f"<title>{new}</title>").replace(f'content="{old}"', f'content="{new}"')
+            html_text = re.sub(r'(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*(")', lambda mm: mm.group(1) + new + mm.group(2), html_text)
+        if ov.get("h1"):
+            html_text = re.sub(r"<h1([^>]*)>[^<]*</h1>", lambda mm: f"<h1{mm.group(1)}>{esc(ov['h1'])}</h1>", html_text, count=1)
     if not index:  # hidden from Google but links still followed; page stays live for visitors
         html_text = html_text.replace('<meta name="robots" content="index, follow, max-image-preview:large">', '<meta name="robots" content="noindex, follow">')
     # grammar: "a Anaheim" -> "an Anaheim" (vowel-initial place names; U-names like Utah keep "a")
