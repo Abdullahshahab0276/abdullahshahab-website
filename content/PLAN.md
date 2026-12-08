@@ -42,7 +42,7 @@ the related questions people ask (check Google "People also ask" and autocomplet
 - [x] How to trademark a logo in the US: step-by-step for founders (kw "how to trademark a logo", 2,900, KD 35; "how to copyright a logo" 1,300) → how-to-trademark-a-logo
 - [x] FL: How to register a trademark in Florida vs federally (kw "florida trademark", 140, KD 0; link Florida pages) → florida-trademark
 - [x] Landscaping and lawn care logo: designs that win local customers (kw "landscaping logo", 2,400, KD 2; "how to start a lawn care business" 1,600, KD 0) → landscaping-logo
-- [ ] HVAC and plumbing logos: how home service brands stand out (kw "hvac logo", 1,900, KD 0; "plumbing logo" 1,900, KD 0)
+- [x] HVAC and plumbing logos: how home service brands stand out (kw "hvac logo", 1,900, KD 0; "plumbing logo" 1,900, KD 0) → hvac-logo
 - [ ] FL: Miami branding guide for small businesses (bilingual market, competition, costs) (kw "branding agency miami" 140, "graphic designer miami" 70; link Miami-Dade city pages)
 - [ ] Brand colors: how to choose a palette that fits your market (kw "brand colors", 2,400, KD 41)
 - [ ] Cafe and coffee shop logo and branding guide (kw "cafe logo", 1,900, KD 0; "coffee shop branding" 480, KD 0)
@@ -98,6 +98,7 @@ autocomplete, People also ask, competitor blogs), prefer low-difficulty buyer to
 - 2026-12-05: how-to-trademark-a-logo
 - 2026-12-06: florida-trademark
 - 2026-12-07: landscaping-logo
+- 2026-12-08: hvac-logo
 
 ## Site structure (link every new article to its hub)
 - Service pages: /logo-design/ /brand-identity-design/ /startup-branding/ /brand-guidelines/
