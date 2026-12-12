@@ -44,7 +44,7 @@ the related questions people ask (check Google "People also ask" and autocomplet
 - [x] Landscaping and lawn care logo: designs that win local customers (kw "landscaping logo", 2,400, KD 2; "how to start a lawn care business" 1,600, KD 0) → landscaping-logo
 - [x] HVAC and plumbing logos: how home service brands stand out (kw "hvac logo", 1,900, KD 0; "plumbing logo" 1,900, KD 0) → hvac-logo
 - [x] FL: Miami branding guide for small businesses (bilingual market, competition, costs) (kw "branding agency miami" 140, "graphic designer miami" 70; link Miami-Dade city pages) → miami-branding-guide
-- [ ] Brand colors: how to choose a palette that fits your market (kw "brand colors", 2,400, KD 41)
+- [x] Brand colors: how to choose a palette that fits your market (kw "brand colors", 2,400, KD 41) → brand-colors
 - [ ] Cafe and coffee shop logo and branding guide (kw "cafe logo", 1,900, KD 0; "coffee shop branding" 480, KD 0)
 - [ ] FL: Tampa Bay small business branding guide (kw "branding agency tampa", 260; link Hillsborough, Pinellas, Pasco pages)
 - [ ] Law firm logo and branding: building trust before the first call (kw "law firm logo", 1,300, KD 0)
@@ -100,6 +100,7 @@ autocomplete, People also ask, competitor blogs), prefer low-difficulty buyer to
 - 2026-12-07: landscaping-logo
 - 2026-12-08: hvac-logo
 - 2026-12-09: miami-branding-guide
+- 2026-12-12: brand-colors
 
 ## Site structure (link every new article to its hub)
 - Service pages: /logo-design/ /brand-identity-design/ /startup-branding/ /brand-guidelines/
